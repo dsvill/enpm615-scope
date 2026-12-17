@@ -1,0 +1,33 @@
+# FreeRTOS objects — injected via USER_OBJS so the auto-generated makefile
+# and objects.list do not need to be modified.
+FRTOS_OUT := ./Middlewares/FreeRTOS
+FRTOS_DIR := ../Middlewares/FreeRTOS
+
+FRTOS_OBJS := \
+$(FRTOS_OUT)/tasks.o \
+$(FRTOS_OUT)/queue.o \
+$(FRTOS_OUT)/list.o \
+$(FRTOS_OUT)/port.o \
+$(FRTOS_OUT)/heap_4.o
+
+USER_OBJS += $(FRTOS_OBJS)
+
+FRTOS_FLAGS := \
+-mcpu=cortex-m4 -std=gnu11 -g3 \
+-DDEBUG -DUSE_NUCLEO_32 -DUSE_HAL_DRIVER -DSTM32G431xx \
+-c \
+-I../Core/Inc \
+-I../Middlewares/FreeRTOS \
+-I../Drivers/STM32G4xx_HAL_Driver/Inc \
+-I../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy \
+-I../Drivers/CMSIS/Device/ST/STM32G4xx/Include \
+-I../Drivers/CMSIS/Include \
+-O0 -ffunction-sections -fdata-sections -Wall \
+--specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb \
+-MMD -MP
+
+$(FRTOS_OUT)/%.o: $(FRTOS_DIR)/%.c
+	@mkdir -p $(FRTOS_OUT)
+	arm-none-eabi-gcc "$<" $(FRTOS_FLAGS) -MF"$(@:%.o=%.d)" -MT"$@" -o "$@"
+
+-include $(FRTOS_OBJS:%.o=%.d)

@@ -1,0 +1,29 @@
+# Build artifacts
+Debug/
+Release/
+*.elf
+*.bin
+*.hex
+*.map
+*.list
+
+# KiCAD hardware design (not part of firmware submission)
+KiCAD/
+
+# Python virtual environment
+venv/
+
+# IAR project files
+EWARM/
+
+# IDE workspace / OS files
+.metadata/
+.DS_Store
+config_a_log.txt
+*.log
+
+# Object and dependency files
+*.o
+*.d
+*.su
+*.cyclo
